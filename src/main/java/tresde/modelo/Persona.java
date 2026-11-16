@@ -63,6 +63,6 @@ public abstract class Persona {
 
     @Override
     public String toString() {
-        return String.format("%-9s | %-25s | %-12s | %s", dni, nombre, telefono, email);
+        return dni + " | " + nombre + " | " + telefono + " | " + email;
     }
 }

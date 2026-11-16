@@ -90,6 +90,6 @@ public class Producto {
 
     @Override
     public String toString() {
-        return String.format("%-8s | %-25s | stock: %-3d | $%.2f", codigo, nombre, stock, precio);
+        return codigo + " | " + nombre + " | stock: " + stock + " | $" + precio;
     }
 }

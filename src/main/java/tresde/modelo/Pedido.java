@@ -104,7 +104,7 @@ public class Pedido {
 
     @Override
     public String toString() {
-        return String.format("#%-4d | %s | %-9s | %-8s | x%-3d | $%-10.2f | %s",
-                idPedido, fecha, cliente.getDni(), producto.getCodigo(), cantidad, total, estado.getTexto());
+        return "#" + idPedido + " | " + fecha + " | " + cliente.getDni() + " | "
+                + producto.getCodigo() + " | x" + cantidad + " | $" + total + " | " + estado.getTexto();
     }
 }

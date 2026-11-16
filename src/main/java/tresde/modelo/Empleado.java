@@ -33,6 +33,6 @@ public abstract class Empleado extends Persona {
 
     @Override
     public String toString() {
-        return String.format("%-6s | ", legajo) + super.toString() + " | " + getPuesto();
+        return legajo + " | " + super.toString() + " | " + getPuesto();
     }
 }
