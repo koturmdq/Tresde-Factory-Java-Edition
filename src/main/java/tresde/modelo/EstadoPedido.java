@@ -19,10 +19,13 @@ import tresde.excepciones.CambioEstadoInvalidoException;
         return texto;
     }
 
-    //Devuelve el estado que sigue. Si ya es RETIRADO, no hay siguiente
     public EstadoPedido siguiente() throws CambioEstadoInvalidoException {
-        if (this == RETIRADO)
-            throw new CambioEstadoInvalidoException("El pedido ya fue retirado.");
-        return values()[ordinal() + 1];
+        if (this == PRODUCCION)
+            return IMPRESION;
+        if (this == IMPRESION)
+            return FINALIZADO;
+        if (this == FINALIZADO)
+            return RETIRADO;
+        throw new CambioEstadoInvalidoException("El pedido ya fue retirado.");
     }
 }
