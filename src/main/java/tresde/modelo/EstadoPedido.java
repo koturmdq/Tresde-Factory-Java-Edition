@@ -4,10 +4,10 @@ import tresde.excepciones.CambioEstadoInvalidoException;
 
 //Estados de los pedidos
  public enum EstadoPedido {
-    PRODUCCION("produccion"),
-    IMPRESION("impresion"),
-    FINALIZADO("finalizado"),
-    RETIRADO("retirado");
+    PRODUCCION("Produccion"),
+    IMPRESION("Impresion"),
+    FINALIZADO("Finalizado"),
+    RETIRADO("Retirado");
 
     private final String texto;
 

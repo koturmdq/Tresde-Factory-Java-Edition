@@ -63,6 +63,11 @@ public abstract class Persona {
 
     @Override
     public String toString() {
-        return dni + " | " + nombre + " | " + telefono + " | " + email;
+        return "DNI: " + dni + " | Nombre: " + nombre + " | Tel: " + telefono + " | Email: " + email;
+    }
+    protected static String capitalizar(String texto) {
+        if (texto == null || texto.isEmpty())
+            return texto;
+        return texto.substring(0, 1).toUpperCase() + texto.substring(1);
     }
 }

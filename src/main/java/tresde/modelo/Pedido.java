@@ -104,7 +104,8 @@ public class Pedido {
 
     @Override
     public String toString() {
-        return "#" + idPedido + " | " + fecha + " | " + cliente.getDni() + " | "
-                + producto.getCodigo() + " | x" + cantidad + " | $" + total + " | " + estado.getTexto();
+        return "Pedido #" + idPedido + " | Fecha: " + fecha + " | Cliente: " + cliente.getDni()
+                + " | Producto: " + producto.getCodigo() + " | Cantidad: " + cantidad
+                + " | Total: $" + total + " | Estado: " + estado.getTexto();
     }
 }

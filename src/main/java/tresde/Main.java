@@ -1,10 +1,11 @@
 package tresde;
 
-import tresde.dao.ClienteDao;
 import tresde.dao.ConexionDB;
+import tresde.dao.EmpleadoDao;
 import tresde.excepciones.SistemaException;
-import tresde.modelo.Cliente;
-import tresde.modelo.ClienteMayorista;
+import tresde.modelo.Empleado;
+import tresde.modelo.EmpleadoCalidad;
+import tresde.modelo.EmpleadoProduccion;
 
 import java.sql.SQLException;
 
@@ -12,24 +13,27 @@ public class Main {
 
     public static void main(String[] args) {
         System.out.println("=== TresDe Factory ===");
-        ClienteDao dao = new ClienteDao();
+        EmpleadoDao dao = new EmpleadoDao();
         try {
-            Cliente c = new ClienteMayorista("43401667", "Mateo Sanchez", "2233001290",
-                    "mm.sanchez1304@gmail.com", "Av. Juan Jose Paso 1399");
+            Empleado e1 = new EmpleadoProduccion("30111222", "Ana Lopez", "2234000001",
+                    "ana@gmail.com", "100001");
+            Empleado e2 = new EmpleadoCalidad("30333444", "Luis Gomez", "2234000002",
+                    "luis@gmail.com", "100002");
 
-            dao.insertar(c);
-            System.out.println("Insertado: " + dao.buscarPorId("43401667"));
+            dao.insertar(e1);
+            dao.insertar(e2);
 
-            System.out.println("Todos los clientes:");
-            for (Cliente cli : dao.listar())
-                System.out.println(cli);
+            System.out.println("Todos los empleados:");
+            for (Empleado e : dao.listar())
+                System.out.println(e + "  -> " + e.getRol());
 
-            dao.eliminar("43401667");
-            System.out.println("Eliminado. Quedan " + dao.listar().size() + " clientes.");
+            dao.eliminar("100001");
+            dao.eliminar("100002");
+            System.out.println("Eliminados. Quedan " + dao.listar().size() + " empleados.");
         } catch (SQLException e) {
             System.out.println("Error de base de datos: " + e.getMessage());
         } catch (SistemaException e) {
-            System.out.println("Dato invalido: " + e.getMessage());
+            System.out.println("Error: " + e.getMessage());
         } finally {
             ConexionDB.cerrar();
         }

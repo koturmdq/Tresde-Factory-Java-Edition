@@ -33,6 +33,6 @@ public abstract class Empleado extends Persona {
 
     @Override
     public String toString() {
-        return legajo + " | " + super.toString() + " | " + getPuesto();
+        return "Legajo: " + legajo + " | " + super.toString() + " | Puesto: " + capitalizar(getPuesto());
     }
 }

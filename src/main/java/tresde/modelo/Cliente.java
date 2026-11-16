@@ -41,6 +41,6 @@ public abstract class Cliente extends Persona implements Descontable {
 
     @Override
     public String toString() {
-        return super.toString() + " | " + getTipo();
+        return super.toString() + " | Direccion: " + direccion + " | Tipo: " + capitalizar(getTipo());
     }
 }
