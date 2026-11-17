@@ -44,6 +44,9 @@ public class MenuCliente {
                 volver = true;
             else
                 Consola.mostrarError("Opcion invalida.");
+
+            if (!volver)
+                Consola.pausar();
         }
     }
 

@@ -37,6 +37,9 @@ public class MenuOperario {
                 salir = true;
             else
                 Consola.mostrarError("Opcion invalida.");
+
+            if (!salir)
+                Consola.pausar();
         }
     }
 

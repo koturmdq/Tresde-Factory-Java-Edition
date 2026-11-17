@@ -43,6 +43,11 @@ public final class Consola {
         }
     }
 
+    // Detiene el programa hasta que el usuario apriete Enter, asi puede leer lo que se mostro antes de volver al menu
+    public static void pausar() {
+        leerTexto("\nPresione Enter para continuar...");
+    }
+
     public static void mostrarMensaje(String mensaje) {
         System.out.println(mensaje);
     }

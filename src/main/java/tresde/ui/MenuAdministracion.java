@@ -51,6 +51,9 @@ public class MenuAdministracion {
                 salir = true;
             else
                 Consola.mostrarError("Opcion invalida.");
+
+            if (!salir)
+                Consola.pausar();
         }
     }
 
