@@ -184,6 +184,23 @@ public class SistemaTresDe {
         return resultado;
     }
 
+    // Suma unidades al stock de un producto y guarda el cambio en la base
+    public void reponerStock(String codigo, int cantidad)
+            throws SQLException, ProductoNoEncontradoException, DatoInvalidoException {
+        Producto producto = buscarProducto(codigo);
+        producto.reponerStock(cantidad);
+        productoDao.actualizar(producto);
+    }
+
+    // Un cliente con pedidos no se puede eliminar, porque esos pedidos quedarian sin cliente
+    public void eliminarCliente(String dni)
+            throws SQLException, ClienteNoEncontradoException, DatoInvalidoException {
+        Cliente cliente = buscarCliente(dni);
+        if (!pedidosDeCliente(dni).isEmpty())
+            throw new DatoInvalidoException("No se puede eliminar un cliente que tiene pedidos pendientes.");
+        clienteDao.eliminar(dni);
+        clientes.eliminar(cliente);
+    }
 
     public Catalogo<Cliente> getClientes() {
         return clientes;
