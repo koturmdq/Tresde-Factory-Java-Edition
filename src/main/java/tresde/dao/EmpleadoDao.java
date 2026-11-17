@@ -13,29 +13,32 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-//Acceso a la tabla empleado de la base de datos, se implementa la interfaz generica Dao, T es Empleado y la clave K es el legajo
-
 public class EmpleadoDao implements Dao<Empleado, String> {
+
+    private static final String SELECT = "SELECT p.dni, p.nombre, p.telefono, p.email, e.legajo, e.puesto "
+            + "FROM persona p JOIN empleado e ON p.dni = e.dni";
+
+    private final PersonaDao personaDao = new PersonaDao();
 
     @Override
     public void insertar(Empleado empleado) throws SQLException {
-        String sql = "INSERT INTO empleado (legajo, dni, nombre, telefono, email, puesto) VALUES (?, ?, ?, ?, ?, ?)";
+        personaDao.insertar(empleado);
+        String sql = "INSERT INTO empleado (dni, legajo, puesto) VALUES (?, ?, ?)";
         Connection con = ConexionDB.getConexion();
         try (PreparedStatement ps = con.prepareStatement(sql)) {
-            ps.setString(1, empleado.getLegajo());
-            ps.setString(2, empleado.getDni());
-            ps.setString(3, empleado.getNombre());
-            ps.setString(4, empleado.getTelefono());
-            ps.setString(5, empleado.getEmail());
-            ps.setString(6, empleado.getPuesto());
+            ps.setString(1, empleado.getDni());
+            ps.setString(2, empleado.getLegajo());
+            ps.setString(3, empleado.getPuesto());
             ps.executeUpdate();
+        } catch (SQLException e) {
+            personaDao.eliminar(empleado.getDni());
+            throw e;
         }
     }
 
-    // Devuelve el empleado con ese legajo, o null si no existe
     @Override
     public Empleado buscarPorId(String legajo) throws SQLException {
-        String sql = "SELECT legajo, dni, nombre, telefono, email, puesto FROM empleado WHERE legajo = ?";
+        String sql = SELECT + " WHERE e.legajo = ?";
         Connection con = ConexionDB.getConexion();
         try (PreparedStatement ps = con.prepareStatement(sql)) {
             ps.setString(1, legajo);
@@ -49,10 +52,9 @@ public class EmpleadoDao implements Dao<Empleado, String> {
 
     @Override
     public List<Empleado> listar() throws SQLException {
-        String sql = "SELECT legajo, dni, nombre, telefono, email, puesto FROM empleado";
         List<Empleado> empleados = new ArrayList<>();
         Connection con = ConexionDB.getConexion();
-        try (PreparedStatement ps = con.prepareStatement(sql);
+        try (PreparedStatement ps = con.prepareStatement(SELECT);
              ResultSet rs = ps.executeQuery()) {
             while (rs.next())
                 empleados.add(armarEmpleado(rs));
@@ -60,32 +62,35 @@ public class EmpleadoDao implements Dao<Empleado, String> {
         return empleados;
     }
 
+    // La tabla empleado se identifica por dni, asi tambien se puede cambiar el legajo
     @Override
     public void actualizar(Empleado empleado) throws SQLException {
-        String sql = "UPDATE empleado SET dni = ?, nombre = ?, telefono = ?, email = ?, puesto = ? WHERE legajo = ?";
+        personaDao.actualizar(empleado);
+        String sql = "UPDATE empleado SET legajo = ?, puesto = ? WHERE dni = ?";
         Connection con = ConexionDB.getConexion();
         try (PreparedStatement ps = con.prepareStatement(sql)) {
-            ps.setString(1, empleado.getDni());
-            ps.setString(2, empleado.getNombre());
-            ps.setString(3, empleado.getTelefono());
-            ps.setString(4, empleado.getEmail());
-            ps.setString(5, empleado.getPuesto());
-            ps.setString(6, empleado.getLegajo());
+            ps.setString(1, empleado.getLegajo());
+            ps.setString(2, empleado.getPuesto());
+            ps.setString(3, empleado.getDni());
             ps.executeUpdate();
         }
     }
 
     @Override
     public void eliminar(String legajo) throws SQLException {
+        Empleado empleado = buscarPorId(legajo);
+        if (empleado == null)
+            return;
+
         String sql = "DELETE FROM empleado WHERE legajo = ?";
         Connection con = ConexionDB.getConexion();
         try (PreparedStatement ps = con.prepareStatement(sql)) {
             ps.setString(1, legajo);
             ps.executeUpdate();
         }
+        personaDao.eliminar(empleado.getDni());
     }
 
-    //Convierte la fila actual del ResultSet en un objeto Empleado y segun el campo puesto crea el tipo de empleado que corresponde
     private Empleado armarEmpleado(ResultSet rs) throws SQLException {
         try {
             String legajo = rs.getString("legajo");
