@@ -1,0 +1,198 @@
+package tresde.ui;
+
+import tresde.excepciones.SistemaException;
+import tresde.modelo.Cliente;
+import tresde.modelo.Empleado;
+import tresde.modelo.EmpleadoAdministracion;
+import tresde.modelo.EmpleadoCalidad;
+import tresde.modelo.EmpleadoProduccion;
+import tresde.modelo.Pedido;
+import tresde.modelo.Producto;
+import tresde.servicio.SistemaTresDe;
+
+import java.sql.SQLException;
+
+// Menu de los empleados de administracion, controlan los pedidos finalizados, el catalogo y el stock, los clientes y los empleados
+
+public class MenuAdministracion {
+
+    private final SistemaTresDe sistema;
+    private final Empleado empleado;
+
+    public MenuAdministracion(SistemaTresDe sistema, Empleado empleado) {
+        this.sistema = sistema;
+        this.empleado = empleado;
+    }
+
+    public void iniciar() {
+        boolean salir = false;
+        while (!salir) {
+            Consola.mostrarMensaje("\n--- Menu de administracion ---");
+            empleado.mostrarMenu();
+            int opcion = Consola.leerEntero("Opcion: ");
+
+            if (opcion == 1)
+                verPedidos();
+            else if (opcion == 2)
+                marcarRetirado();
+            else if (opcion == 3)
+                verCatalogo();
+            else if (opcion == 4)
+                administrarStock();
+            else if (opcion == 5)
+                verClientes();
+            else if (opcion == 6)
+                eliminarCliente();
+            else if (opcion == 7)
+                agregarEmpleado();
+            else if (opcion == 8)
+                verEmpleados();
+            else if (opcion == 9)
+                salir = true;
+            else
+                Consola.mostrarError("Opcion invalida.");
+        }
+    }
+
+    private void verPedidos() {
+        Consola.mostrarMensaje("\n--- Todos los pedidos ---");
+        if (sistema.getPedidos().estaVacio()) {
+            Consola.mostrarMensaje("Todavia no hay pedidos.");
+            return;
+        }
+        for (Pedido pedido : sistema.getPedidos())
+            Consola.mostrarMensaje(pedido.toString());
+    }
+
+    // Administracion solo puede pasar a retirado los pedidos finalizados, esa regla la controla el propio empleado
+    private void marcarRetirado() {
+        int id = Consola.leerEntero("Numero de pedido: ");
+        try {
+            sistema.cambiarEstadoPedido(id, empleado);
+            Consola.mostrarMensaje("Pedido #" + id + " marcado como retirado.");
+        } catch (SistemaException e) {
+            Consola.mostrarError(e.getMessage());
+        } catch (SQLException e) {
+            Consola.mostrarError("No se pudo guardar en la base de datos: " + e.getMessage());
+        }
+    }
+
+    private void verCatalogo() {
+        Consola.mostrarMensaje("\n--- Catalogo ---");
+        if (sistema.getProductos().estaVacio()) {
+            Consola.mostrarMensaje("Todavia no hay productos cargados.");
+            return;
+        }
+        for (Producto producto : sistema.getProductos())
+            Consola.mostrarMensaje(producto.toString());
+    }
+
+    private void administrarStock() {
+        Consola.mostrarMensaje("\n--- Administrar stock ---");
+        Consola.mostrarMensaje("1. Reponer stock de un producto");
+        Consola.mostrarMensaje("2. Agregar un producto nuevo");
+        Consola.mostrarMensaje("3. Volver");
+        int opcion = Consola.leerEntero("Opcion: ");
+
+        if (opcion == 1)
+            reponerStock();
+        else if (opcion == 2)
+            agregarProducto();
+        else if (opcion != 3)
+            Consola.mostrarError("Opcion invalida.");
+    }
+
+    private void reponerStock() {
+        verCatalogo();
+        String codigo = Consola.leerTexto("Codigo del producto: ");
+        int cantidad = Consola.leerEntero("Unidades a sumar: ");
+        try {
+            sistema.reponerStock(codigo, cantidad);
+            Consola.mostrarMensaje("Stock actualizado.");
+        } catch (SistemaException e) {
+            Consola.mostrarError(e.getMessage());
+        } catch (SQLException e) {
+            Consola.mostrarError("No se pudo guardar en la base de datos: " + e.getMessage());
+        }
+    }
+
+    private void agregarProducto() {
+        String codigo = Consola.leerTexto("Codigo: ");
+        String nombre = Consola.leerTexto("Nombre: ");
+        String descripcion = Consola.leerTexto("Descripcion: ");
+        int stock = Consola.leerEntero("Stock inicial: ");
+        double precio = Consola.leerDecimal("Precio: ");
+        try {
+            sistema.registrarProducto(new Producto(codigo, nombre, descripcion, stock, precio));
+            Consola.mostrarMensaje("Producto agregado al catalogo.");
+        } catch (SistemaException e) {
+            Consola.mostrarError(e.getMessage());
+        } catch (SQLException e) {
+            Consola.mostrarError("No se pudo guardar en la base de datos: " + e.getMessage());
+        }
+    }
+
+    private void verClientes() {
+        Consola.mostrarMensaje("\n--- Clientes ---");
+        if (sistema.getClientes().estaVacio()) {
+            Consola.mostrarMensaje("Todavia no hay clientes registrados.");
+            return;
+        }
+        for (Cliente cliente : sistema.getClientes())
+            Consola.mostrarMensaje(cliente.toString());
+    }
+
+    private void eliminarCliente() {
+        String dni = Consola.leerTexto("DNI del cliente a eliminar: ");
+        try {
+            sistema.eliminarCliente(dni);
+            Consola.mostrarMensaje("Cliente eliminado.");
+        } catch (SistemaException e) {
+            Consola.mostrarError(e.getMessage());
+        } catch (SQLException e) {
+            Consola.mostrarError("No se pudo eliminar de la base de datos: " + e.getMessage());
+        }
+    }
+
+    // Crea un empleado del puesto elegido, si algun dato no es valido se informa el error
+    private void agregarEmpleado() {
+        Consola.mostrarMensaje("\n--- Agregar empleado ---");
+        Consola.mostrarMensaje("Puesto:");
+        Consola.mostrarMensaje("1. Produccion");
+        Consola.mostrarMensaje("2. Calidad");
+        Consola.mostrarMensaje("3. Administracion");
+        int puesto = Consola.leerEntero("Opcion: ");
+        if (puesto < 1 || puesto > 3) {
+            Consola.mostrarError("Puesto invalido.");
+            return;
+        }
+
+        String dni = Consola.leerTexto("DNI: ");
+        String nombre = Consola.leerTexto("Nombre y apellido: ");
+        String telefono = Consola.leerTexto("Telefono: ");
+        String email = Consola.leerTexto("Email: ");
+        String legajo = Consola.leerTexto("Legajo: ");
+
+        try {
+            Empleado nuevo;
+            if (puesto == 1)
+                nuevo = new EmpleadoProduccion(dni, nombre, telefono, email, legajo);
+            else if (puesto == 2)
+                nuevo = new EmpleadoCalidad(dni, nombre, telefono, email, legajo);
+            else
+                nuevo = new EmpleadoAdministracion(dni, nombre, telefono, email, legajo);
+            sistema.registrarEmpleado(nuevo);
+            Consola.mostrarMensaje("Empleado registrado. Ya puede ingresar con su legajo.");
+        } catch (SistemaException e) {
+            Consola.mostrarError(e.getMessage());
+        } catch (SQLException e) {
+            Consola.mostrarError("No se pudo guardar en la base de datos: " + e.getMessage());
+        }
+    }
+
+    private void verEmpleados() {
+        Consola.mostrarMensaje("\n--- Empleados ---");
+        for (Empleado e : sistema.getEmpleados())
+            Consola.mostrarMensaje(e.toString());
+    }
+}

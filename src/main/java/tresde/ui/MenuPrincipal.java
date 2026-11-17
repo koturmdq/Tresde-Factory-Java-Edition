@@ -71,7 +71,7 @@ public class MenuPrincipal {
         if (persona instanceof Cliente)
             new MenuCliente(sistema, (Cliente) persona).iniciar();
         else if (persona instanceof EmpleadoAdministracion)
-            persona.mostrarMenu(); // provisorio: falta el menu de administracion
+            new MenuAdministracion(sistema, (Empleado) persona).iniciar();
         else
             new MenuOperario(sistema, (Empleado) persona).iniciar();
     }
