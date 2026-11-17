@@ -106,6 +106,7 @@ public class Pedido {
     public String toString() {
         return "Pedido #" + idPedido + " | Fecha: " + fecha + " | Cliente: " + cliente.getDni()
                 + " | Producto: " + producto.getCodigo() + " | Cantidad: " + cantidad
-                + " | Total: $" + total + " | Estado: " + estado.getTexto();
+                + " | Total: $" + String.format("%.2f", total) + " | Estado: " + estado.getTexto();
     }
+
 }
