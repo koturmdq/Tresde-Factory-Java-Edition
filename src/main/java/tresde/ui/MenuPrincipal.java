@@ -44,14 +44,27 @@ public class MenuPrincipal {
     }
 
     // Los clientes ingresan con su DNI y los empleados con su legajo
+    // Los clientes ingresan con su DNI y los empleados con su legajo
+    // Si el dato no existe, se ofrece intentar de nuevo o volver al menu principal
     private void ingresar() {
-        String dato = Consola.leerTexto("DNI (clientes) o legajo (empleados): ");
-        Persona persona = sistema.login(dato);
+        Persona persona = null;
+        boolean volver = false;
 
-        if (persona == null) {
-            Consola.mostrarError("No hay ningun usuario con ese dato.");
-            return;
+        while (persona == null && !volver) {
+            String dato = Consola.leerTexto("DNI (clientes) o legajo (empleados): ");
+            persona = sistema.login(dato);
+
+            if (persona == null) {
+                Consola.mostrarError("No hay ningun usuario con ese dato.");
+                Consola.mostrarMensaje("1. Intentar de nuevo");
+                Consola.mostrarMensaje("2. Volver al menu principal");
+                if (Consola.leerEntero("Opcion: ") != 1)
+                    volver = true;
+            }
         }
+
+        if (persona == null)
+            return;
 
         Consola.mostrarMensaje("\nBienvenido/a " + persona.getNombre() + " (" + persona.getRol() + ")");
 
