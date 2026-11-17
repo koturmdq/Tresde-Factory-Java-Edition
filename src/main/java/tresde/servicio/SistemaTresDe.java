@@ -7,14 +7,20 @@ import tresde.dao.ProductoDao;
 import tresde.excepciones.ClienteNoEncontradoException;
 import tresde.excepciones.DatoInvalidoException;
 import tresde.excepciones.ProductoNoEncontradoException;
+import tresde.excepciones.CambioEstadoInvalidoException;
+import tresde.excepciones.StockInsuficienteException;
 import tresde.generico.Catalogo;
 import tresde.modelo.Cliente;
 import tresde.modelo.Empleado;
 import tresde.modelo.Pedido;
 import tresde.modelo.Persona;
 import tresde.modelo.Producto;
+import tresde.modelo.EstadoPedido;
 
 import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+
 
 // Esta es la clase central del sistema, la usan los menus para trabajar con clientes,
 //empleados, productos y pedidos
@@ -121,6 +127,61 @@ public class SistemaTresDe {
             throw new DatoInvalidoException("Ya existe una persona registrada con ese telefono.");
         if (nueva.getEmail().equals(existente.getEmail()))
             throw new DatoInvalidoException("Ya existe una persona registrada con ese email.");
+    }
+
+    // Crea el pedido del cliente: si hay stock nace FINALIZADO y se descuenta, si no hay
+//queda en PRODUCCION
+
+    public Pedido realizarPedido(Cliente cliente, String codigoProducto, int cantidad)
+            throws SQLException, ProductoNoEncontradoException, DatoInvalidoException, StockInsuficienteException {
+        Producto producto = buscarProducto(codigoProducto);
+        Pedido pedido = new Pedido(cliente, producto, cantidad);
+
+        pedidoDao.insertar(pedido);
+        pedidos.agregar(pedido);
+
+        if (pedido.getEstado() == EstadoPedido.FINALIZADO) {
+            producto.descontarStock(cantidad);
+            productoDao.actualizar(producto);
+        }
+        return pedido;
+    }
+
+    public Pedido buscarPedido(int idPedido) throws DatoInvalidoException {
+        for (Pedido pedido : pedidos) {
+            if (pedido.getIdPedido() == idPedido)
+                return pedido;
+        }
+        throw new DatoInvalidoException("No existe un pedido con el numero " + idPedido + ".");
+    }
+
+    // Un empleado avanza el pedido a la etapa siguiente, si su puesto lo permite
+
+    public void cambiarEstadoPedido(int idPedido, Empleado empleado)
+            throws SQLException, DatoInvalidoException, CambioEstadoInvalidoException {
+        Pedido pedido = buscarPedido(idPedido);
+        pedido.avanzarEstado(empleado);
+        pedidoDao.actualizar(pedido);
+    }
+
+    // Historial de un cliente
+    public List<Pedido> pedidosDeCliente(String dni) {
+        List<Pedido> resultado = new ArrayList<>();
+        for (Pedido pedido : pedidos) {
+            if (pedido.getCliente().getDni().equals(dni))
+                resultado.add(pedido);
+        }
+        return resultado;
+    }
+
+    // Pedidos que estan en un estado, por ejemplo los que le tocan a cada empleado
+    public List<Pedido> pedidosPorEstado(EstadoPedido estado) {
+        List<Pedido> resultado = new ArrayList<>();
+        for (Pedido pedido : pedidos) {
+            if (pedido.getEstado() == estado)
+                resultado.add(pedido);
+        }
+        return resultado;
     }
 
 
