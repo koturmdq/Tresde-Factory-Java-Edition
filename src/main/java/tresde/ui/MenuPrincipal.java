@@ -5,6 +5,8 @@ import tresde.modelo.Cliente;
 import tresde.modelo.ClienteMayorista;
 import tresde.modelo.ClienteMinorista;
 import tresde.modelo.Persona;
+import tresde.modelo.Empleado;
+import tresde.modelo.EmpleadoAdministracion;
 import tresde.servicio.SistemaTresDe;
 
 import java.sql.SQLException;
@@ -52,14 +54,15 @@ public class MenuPrincipal {
         }
 
         Consola.mostrarMensaje("\nBienvenido/a " + persona.getNombre() + " (" + persona.getRol() + ")");
+
         if (persona instanceof Cliente)
             new MenuCliente(sistema, (Cliente) persona).iniciar();
-
         else if (persona instanceof EmpleadoAdministracion)
             persona.mostrarMenu(); // provisorio: falta el menu de administracion
         else
             new MenuOperario(sistema, (Empleado) persona).iniciar();
     }
+
 
 
     // Pide los datos y crea un cliente mayorista o minorista, si algun dato no es valido se
