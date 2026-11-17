@@ -1,0 +1,98 @@
+package tresde.ui;
+
+import tresde.excepciones.SistemaException;
+import tresde.modelo.Cliente;
+import tresde.modelo.ClienteMayorista;
+import tresde.modelo.ClienteMinorista;
+import tresde.modelo.Persona;
+import tresde.servicio.SistemaTresDe;
+
+import java.sql.SQLException;
+
+// Menu con el que arranca el programa, que permite ingresar, registrarse como cliente o
+//salir
+
+public class MenuPrincipal {
+    private final SistemaTresDe sistema;
+
+    public MenuPrincipal(SistemaTresDe sistema) {
+        this.sistema = sistema;
+    }
+
+    public void iniciar() {
+        boolean salir = false;
+        while (!salir) {
+            Consola.mostrarMensaje("\n=== TresDe Factory ===");
+            Consola.mostrarMensaje("1. Ingresar");
+            Consola.mostrarMensaje("2. Registrarse como cliente");
+            Consola.mostrarMensaje("3. Salir");
+            int opcion = Consola.leerEntero("Opcion: ");
+
+
+            if (opcion == 1)
+                ingresar();
+            else if (opcion == 2)
+                registrarCliente();
+            else if (opcion == 3)
+                salir = true;
+            else
+                Consola.mostrarError("Opcion invalida.");
+        }
+        Consola.mostrarMensaje("Hasta luego!");
+    }
+
+    // Los clientes ingresan con su DNI y los empleados con su legajo
+    private void ingresar() {
+        String dato = Consola.leerTexto("DNI (clientes) o legajo (empleados): ");
+        Persona persona = sistema.login(dato);
+
+        if (persona == null) {
+            Consola.mostrarError("No hay ningun usuario con ese dato.");
+            return;
+        }
+
+        Consola.mostrarMensaje("\nBienvenido/a " + persona.getNombre() + " (" + persona.getRol() + ")");
+        if (persona instanceof Cliente)
+            new MenuCliente(sistema, (Cliente) persona).iniciar();
+
+        else if (persona instanceof EmpleadoAdministracion)
+            persona.mostrarMenu(); // provisorio: falta el menu de administracion
+        else
+            new MenuOperario(sistema, (Empleado) persona).iniciar();
+    }
+
+
+    // Pide los datos y crea un cliente mayorista o minorista, si algun dato no es valido se
+//informa el error
+    private void registrarCliente() {
+        Consola.mostrarMensaje("\n--- Registro de cliente ---");
+        String dni = Consola.leerTexto("DNI: ");
+        String nombre = Consola.leerTexto("Nombre y apellido: ");
+        String telefono = Consola.leerTexto("Telefono: ");
+        String email = Consola.leerTexto("Email: ");
+        String direccion = Consola.leerTexto("Direccion: ");
+
+        Consola.mostrarMensaje("Tipo de cliente:");
+        Consola.mostrarMensaje("1. Mayorista");
+        Consola.mostrarMensaje("2. Minorista");
+        int tipo = Consola.leerEntero("Opcion: ");
+
+        try {
+            Cliente cliente;
+            if (tipo == 1)
+                cliente = new ClienteMayorista(dni, nombre, telefono, email, direccion);
+            else if (tipo == 2)
+                cliente = new ClienteMinorista(dni, nombre, telefono, email, direccion);
+            else {
+                Consola.mostrarError("Tipo de cliente invalido.");
+                return;
+            }
+            sistema.registrarCliente(cliente);
+            Consola.mostrarMensaje("Cliente registrado. Ya podes ingresar con tu DNI.");
+        } catch (SistemaException e) {
+            Consola.mostrarError(e.getMessage());
+        } catch (SQLException e) {
+            Consola.mostrarError("No se pudo guardar en la base de datos: " + e.getMessage());
+        }
+    }
+}
