@@ -5,6 +5,7 @@ import tresde.dao.EmpleadoDao;
 import tresde.dao.PedidoDao;
 import tresde.dao.ProductoDao;
 import tresde.excepciones.ClienteNoEncontradoException;
+import tresde.excepciones.DatoInvalidoException;
 import tresde.excepciones.ProductoNoEncontradoException;
 import tresde.generico.Catalogo;
 import tresde.modelo.Cliente;
@@ -76,6 +77,52 @@ public class SistemaTresDe {
         }
         return null;
     }
+
+    // Sirve para el registro, asi se controla que no haya datos repetidos y despues se guarda en la base y en el catalogo
+
+    public void registrarCliente(Cliente cliente) throws SQLException, DatoInvalidoException {
+        controlarRepetidos(cliente);
+        clienteDao.insertar(cliente);
+        clientes.agregar(cliente);
+    }
+
+    public void registrarEmpleado(Empleado empleado) throws SQLException, DatoInvalidoException {
+        controlarRepetidos(empleado);
+        for (Empleado existente : empleados) {
+            if (existente.getLegajo().equals(empleado.getLegajo()))
+                throw new DatoInvalidoException("Ya existe un empleado con ese legajo.");
+        }
+        empleadoDao.insertar(empleado);
+        empleados.agregar(empleado);
+    }
+
+    public void registrarProducto(Producto producto) throws SQLException, DatoInvalidoException {
+        for (Producto existente : productos) {
+            if (existente.getCodigo().equals(producto.getCodigo()))
+                throw new DatoInvalidoException("Ya existe un producto con ese codigo.");
+        }
+        productoDao.insertar(producto);
+        productos.agregar(producto);
+    }
+
+    // DNI, telefono y email no pueden repetirse entre todas las personas, sean clientes o
+//empleados
+    private void controlarRepetidos(Persona nueva) throws DatoInvalidoException {
+        for (Cliente cliente : clientes)
+            compararConExistente(nueva, cliente);
+        for (Empleado empleado : empleados)
+            compararConExistente(nueva, empleado);
+    }
+
+    private void compararConExistente(Persona nueva, Persona existente) throws DatoInvalidoException {
+        if (nueva.getDni().equals(existente.getDni()))
+            throw new DatoInvalidoException("Ya existe una persona registrada con ese DNI.");
+        if (nueva.getTelefono().equals(existente.getTelefono()))
+            throw new DatoInvalidoException("Ya existe una persona registrada con ese telefono.");
+        if (nueva.getEmail().equals(existente.getEmail()))
+            throw new DatoInvalidoException("Ya existe una persona registrada con ese email.");
+    }
+
 
     public Catalogo<Cliente> getClientes() {
         return clientes;
