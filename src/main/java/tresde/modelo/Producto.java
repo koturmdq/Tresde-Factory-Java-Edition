@@ -90,6 +90,6 @@ public class Producto {
 
     @Override
     public String toString() {
-        return "Codigo: " + codigo + " | Nombre: " + nombre + " | Stock: " + stock + " | Precio: $" + precio;
+        return "Codigo: " + codigo + " | Nombre: " + nombre + " | Stock: " + stock + " | Precio: $" + String.format("%.2f", precio);
     }
 }
