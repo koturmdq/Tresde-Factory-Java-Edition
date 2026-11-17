@@ -32,6 +32,17 @@ public final class Consola {
         }
     }
 
+    // Pide un precio con decimales (acepta coma o punto) y repite la pregunta hasta que el usuario escriba un numero
+    public static double leerDecimal(String mensaje) {
+        while (true) {
+            try {
+                return Double.parseDouble(leerTexto(mensaje).replace(',', '.'));
+            } catch (NumberFormatException e) {
+                System.out.println("Debe ser un numero.");
+            }
+        }
+    }
+
     public static void mostrarMensaje(String mensaje) {
         System.out.println(mensaje);
     }
