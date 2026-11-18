@@ -167,11 +167,32 @@ public class MenuAdministracion {
     }
 
     private void administrarStock() {
-        Consola.mostrarMensaje("\n--- Administrar stock ---");
-        Consola.mostrarMensaje("1. Reponer stock de un producto");
-        Consola.mostrarMensaje("2. Agregar un producto nuevo");
-        Consola.mostrarMensaje("3. Volver");
-        int opcion = Consola.leerEntero("Opcion: ");
+
+        Consola.mostrarMensaje(
+                "\n" + ColoresConsola.TURQUESA +
+                        "========== ADMINISTRAR STOCK ==========" +
+                        ColoresConsola.RESET
+        );
+
+        Consola.mostrarMensaje(
+                ColoresConsola.DORADO + "1. Reponer stock de un producto" +
+                        ColoresConsola.RESET
+        );
+
+        Consola.mostrarMensaje(
+                ColoresConsola.DORADO + "2. Agregar un producto nuevo" +
+                        ColoresConsola.RESET
+        );
+
+        Consola.mostrarMensaje(
+                ColoresConsola.DORADO + "3. Volver" +
+                        ColoresConsola.RESET
+        );
+
+        int opcion = Consola.leerEntero(
+                ColoresConsola.TURQUESA + "Opcion: " +
+                        ColoresConsola.RESET
+        );
 
         if (opcion == 1)
             reponerStock();
@@ -183,25 +204,37 @@ public class MenuAdministracion {
 
     private void reponerStock() {
         verCatalogo();
+
         String codigo = Consola.leerCodigoProducto(sistema);
         if (codigo == null)
             return;
+
         int cantidad = Consola.leerEnteroOCancelar("Unidades a sumar");
         if (cantidad == 0)
             return;
 
         try {
             sistema.reponerStock(codigo, cantidad);
-            Consola.mostrarMensaje("Stock actualizado.");
+
+            Consola.mostrarMensaje(
+                    ColoresConsola.VERDE +
+                            "Stock actualizado correctamente: " +
+                            codigo + " | Unidades agregadas: " + cantidad +
+                            ColoresConsola.RESET
+            );
+
         } catch (SistemaException e) {
             Consola.mostrarError(e.getMessage());
+
         } catch (SQLException e) {
-            Consola.mostrarError("No se pudo guardar en la base de datos: " + e.getMessage());
+            Consola.mostrarError(
+                    "No se pudo guardar en la base de datos: " + e.getMessage()
+            );
         }
     }
 
     private void agregarProducto() {
-        String codigo = Consola.leerTextoNoVacio("Codigo", "Codigo: ", 15);
+        String codigo = Consola.leerTextoNoVacio("Codigo del producto", "Codigo del producto: ", 15);
         String nombre = Consola.leerTextoNoVacio("Nombre", "Nombre: ", 50);
         String descripcion = Consola.leerTextoNoVacio("Descripcion", "Descripcion: ", 100);
         int stock = Consola.leerEnteroOCancelar("Stock inicial");
@@ -211,7 +244,11 @@ public class MenuAdministracion {
         double precio = Consola.leerDecimal("Precio: ");
         try {
             sistema.registrarProducto(new Producto(codigo, nombre, descripcion, stock, precio));
-            Consola.mostrarMensaje("Producto agregado al catalogo.");
+            Consola.mostrarMensaje(
+                    ColoresConsola.VERDE +
+                            "Producto agregado al catalogo." +
+                            ColoresConsola.RESET
+            );
         } catch (SistemaException e) {
             Consola.mostrarError(e.getMessage());
         } catch (SQLException e) {
@@ -253,25 +290,61 @@ public class MenuAdministracion {
     }
 
     private void eliminarCliente() {
-        String dni = Consola.leerTexto("DNI del cliente a eliminar: ");
+
+        Consola.mostrarMensaje(
+                "\n" + ColoresConsola.TURQUESA +
+                        "========== ELIMINAR CLIENTE ==========" +
+                        ColoresConsola.RESET
+        );
+
+        String dni = Consola.leerTexto(
+                ColoresConsola.TURQUESA +
+                        "DNI del cliente a eliminar: " +
+                        ColoresConsola.RESET
+        );
+
         try {
             sistema.eliminarCliente(dni);
-            Consola.mostrarMensaje("Cliente eliminado.");
+
+            Consola.mostrarMensaje(
+                    ColoresConsola.VERDE +
+                            "Cliente eliminado correctamente." +
+                            ColoresConsola.RESET
+            );
+
         } catch (SistemaException e) {
             Consola.mostrarError(e.getMessage());
+
         } catch (SQLException e) {
-            Consola.mostrarError("No se pudo eliminar de la base de datos: " + e.getMessage());
+            Consola.mostrarError(
+                    "No se pudo eliminar de la base de datos: " + e.getMessage()
+            );
         }
     }
 
-    // Crea un empleado del puesto elegido, si algun dato no es valido se informa el error
+    // Crea un empleado del puesto elegido
     private void agregarEmpleado() {
-        Consola.mostrarMensaje("\n--- Agregar empleado ---");
-        Consola.mostrarMensaje("Puesto:");
-        Consola.mostrarMensaje("1. Produccion");
-        Consola.mostrarMensaje("2. Calidad");
-        Consola.mostrarMensaje("3. Administracion");
-        int puesto = Consola.leerEntero("Opcion: ");
+
+        Consola.mostrarMensaje(
+                "\n" + ColoresConsola.TURQUESA +
+                        "========== AGREGAR EMPLEADO ==========" +
+                        ColoresConsola.RESET
+        );
+
+        Consola.mostrarMensaje(
+                ColoresConsola.DORADO + "Puesto:" +
+                        ColoresConsola.RESET
+        );
+
+        Consola.mostrarMensaje(ColoresConsola.DORADO + "1. Produccion" + ColoresConsola.RESET);
+        Consola.mostrarMensaje(ColoresConsola.DORADO + "2. Calidad" + ColoresConsola.RESET);
+        Consola.mostrarMensaje(ColoresConsola.DORADO + "3. Administracion" + ColoresConsola.RESET);
+
+        int puesto = Consola.leerEntero(
+                ColoresConsola.TURQUESA + "Opcion: " +
+                        ColoresConsola.RESET
+        );
+
         if (puesto < 1 || puesto > 3) {
             Consola.mostrarError("Puesto invalido.");
             return;
@@ -285,18 +358,29 @@ public class MenuAdministracion {
 
         try {
             Empleado nuevo;
+
             if (puesto == 1)
                 nuevo = new EmpleadoProduccion(dni, nombre, telefono, email, legajo);
             else if (puesto == 2)
                 nuevo = new EmpleadoCalidad(dni, nombre, telefono, email, legajo);
             else
                 nuevo = new EmpleadoAdministracion(dni, nombre, telefono, email, legajo);
+
             sistema.registrarEmpleado(nuevo);
-            Consola.mostrarMensaje("Empleado registrado. Ya puede ingresar con su legajo.");
+
+            Consola.mostrarMensaje(
+                    ColoresConsola.VERDE +
+                            "Empleado registrado correctamente. Ya puede ingresar con su legajo." +
+                            ColoresConsola.RESET
+            );
+
         } catch (SistemaException e) {
             Consola.mostrarError(e.getMessage());
+
         } catch (SQLException e) {
-            Consola.mostrarError("No se pudo guardar en la base de datos: " + e.getMessage());
+            Consola.mostrarError(
+                    "No se pudo guardar en la base de datos: " + e.getMessage()
+            );
         }
     }
 

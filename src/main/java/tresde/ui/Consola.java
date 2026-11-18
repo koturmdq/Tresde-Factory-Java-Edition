@@ -5,6 +5,7 @@ import tresde.util.Validador;
 import tresde.excepciones.DniInvalidoException;
 import tresde.excepciones.ProductoNoEncontradoException;
 import tresde.servicio.SistemaTresDe;
+import tresde.util.ColoresConsola;
 
 import java.util.Scanner;
 
@@ -180,6 +181,10 @@ public final class Consola {
     }
 
     public static void mostrarError(String mensaje) {
-        System.out.println("Error: " + mensaje);
+        System.out.println(
+                ColoresConsola.ROJO +
+                        "Error: " + mensaje +
+                        ColoresConsola.RESET
+        );
     }
 }
