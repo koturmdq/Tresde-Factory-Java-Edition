@@ -17,7 +17,7 @@ public abstract class Cliente extends Persona implements Descontable {
         setDireccion(direccion);
     }
 
-    /** Tipo de cliente tal como se guarda en la base: "mayorista" o "minorista". */
+    // Tipo de cliente tal como se guarda en la base como mayorista o minorista
     public abstract String getTipo();
 
     public String getDireccion() {
