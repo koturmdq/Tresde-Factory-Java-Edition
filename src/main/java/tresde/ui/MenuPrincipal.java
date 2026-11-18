@@ -82,11 +82,11 @@ public class MenuPrincipal {
 //informa el error
     private void registrarCliente() {
         Consola.mostrarMensaje("\n--- Registro de cliente ---");
-        String dni = Consola.leerTexto("DNI: ");
-        String nombre = Consola.leerTexto("Nombre y apellido: ");
-        String telefono = Consola.leerTexto("Telefono: ");
-        String email = Consola.leerTexto("Email: ");
-        String direccion = Consola.leerTexto("Direccion: ");
+        String dni = Consola.leerDni("DNI: ");
+        String nombre = Consola.leerNombre("Nombre y apellido: ");
+        String telefono = Consola.leerTelefono("Telefono: ");
+        String email = Consola.leerEmail("Email: ");
+        String direccion = Consola.leerDireccion("Direccion: ");
 
         Consola.mostrarMensaje("Tipo de cliente:");
         Consola.mostrarMensaje("1. Mayorista");

@@ -170,11 +170,11 @@ public class MenuAdministracion {
             return;
         }
 
-        String dni = Consola.leerTexto("DNI: ");
-        String nombre = Consola.leerTexto("Nombre y apellido: ");
-        String telefono = Consola.leerTexto("Telefono: ");
-        String email = Consola.leerTexto("Email: ");
-        String legajo = Consola.leerTexto("Legajo: ");
+        String dni = Consola.leerDni("DNI: ");
+        String nombre = Consola.leerNombre("Nombre y apellido: ");
+        String telefono = Consola.leerTelefono("Telefono: ");
+        String email = Consola.leerEmail("Email: ");
+        String legajo = Consola.leerLegajo("Legajo: ");
 
         try {
             Empleado nuevo;

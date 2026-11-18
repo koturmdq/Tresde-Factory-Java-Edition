@@ -2,6 +2,7 @@ package tresde.ui;
 
 import tresde.excepciones.DatoInvalidoException;
 import tresde.util.Validador;
+import tresde.excepciones.DniInvalidoException;
 
 import java.util.Scanner;
 
@@ -26,6 +27,68 @@ public final class Consola {
         while (true) {
             try {
                 return Validador.validarEnteroPositivo("Valor", leerTexto(mensaje));
+            } catch (DatoInvalidoException e) {
+                System.out.println(e.getMessage());
+            }
+        }
+    }
+
+    // Los siguientes metodos piden un dato y lo validan en el momento: si no es valido muestran el error y vuelven a preguntar. Con esto nos evitamos que se cargue mal un dato y que el sistema siga permitiendo la carga
+
+    public static String leerDni(String mensaje) {
+        while (true) {
+            try {
+                return Validador.validarDni(leerTexto(mensaje));
+            } catch (DniInvalidoException e) {
+                System.out.println(e.getMessage());
+            }
+        }
+    }
+
+    public static String leerNombre(String mensaje) {
+        while (true) {
+            try {
+                return Validador.validarTexto("Nombre", leerTexto(mensaje));
+            } catch (DatoInvalidoException e) {
+                System.out.println(e.getMessage());
+            }
+        }
+    }
+
+    public static String leerTelefono(String mensaje) {
+        while (true) {
+            try {
+                return Validador.validarTelefono(leerTexto(mensaje));
+            } catch (DatoInvalidoException e) {
+                System.out.println(e.getMessage());
+            }
+        }
+    }
+
+    public static String leerEmail(String mensaje) {
+        while (true) {
+            try {
+                return Validador.validarEmail(leerTexto(mensaje));
+            } catch (DatoInvalidoException e) {
+                System.out.println(e.getMessage());
+            }
+        }
+    }
+
+    public static String leerDireccion(String mensaje) {
+        while (true) {
+            try {
+                return Validador.validarDireccion(leerTexto(mensaje));
+            } catch (DatoInvalidoException e) {
+                System.out.println(e.getMessage());
+            }
+        }
+    }
+
+    public static String leerLegajo(String mensaje) {
+        while (true) {
+            try {
+                return Validador.validarLegajo(leerTexto(mensaje));
             } catch (DatoInvalidoException e) {
                 System.out.println(e.getMessage());
             }
