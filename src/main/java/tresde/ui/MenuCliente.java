@@ -76,16 +76,34 @@ public class MenuCliente {
         if (cantidad == 0)
             return;
 
-
         try {
-            Pedido pedido = sistema.realizarPedido(cliente, codigo, cantidad);
-            Consola.mostrarMensaje("\nPedido #" + pedido.getIdPedido() + " registrado.");
-            Consola.mostrarMensaje("Precio unitario: $" + String.format("%.2f", pedido.getPrecioUnitario())
-                    + " | Total: $" + String.format("%.2f", pedido.getTotal()));
-            if (pedido.getEstado() == EstadoPedido.FINALIZADO)
-                Consola.mostrarMensaje("Hay stock: tu pedido esta listo para retirar.");
+            // Primero se muestra un resumen para que el cliente confirme, todavia no se guarda nada
+            Producto producto = sistema.buscarProducto(codigo);
+            double precioUnitario = cliente.calcularPrecioFinal(producto, cantidad);
+
+            Consola.mostrarMensaje("\n===== Resumen de tu pedido =====");
+            Consola.mostrarMensaje("Producto: " + producto.getNombre());
+            Consola.mostrarMensaje("Cantidad: " + cantidad);
+            Consola.mostrarMensaje("Precio unitario: $" + String.format("%.2f", precioUnitario));
+            Consola.mostrarMensaje("Total: $" + String.format("%.2f", precioUnitario * cantidad));
+            if (producto.hayStock(cantidad))
+                Consola.mostrarMensaje("Disponibilidad: lo tenemos listo para retirar.");
             else
-                Consola.mostrarMensaje("No hay stock suficiente: tu pedido pasa a produccion.");
+                Consola.mostrarMensaje("Disponibilidad: lo fabricamos a pedido, te avisamos cuando este listo.");
+
+            Consola.mostrarMensaje("\n1. Confirmar pedido");
+            Consola.mostrarMensaje("2. Cancelar");
+            if (Consola.leerEntero("Opcion: ") != 1) {
+                Consola.mostrarMensaje("Pedido cancelado, no se registro nada.");
+                return;
+            }
+
+            Pedido pedido = sistema.realizarPedido(cliente, codigo, cantidad);
+            Consola.mostrarMensaje("\n===== Pedido #" + pedido.getIdPedido() + " registrado =====");
+            if (pedido.getEstado() == EstadoPedido.FINALIZADO)
+                Consola.mostrarMensaje("Estado: " + pedido.getEstado().getTexto() + ". Tu pedido esta listo para retirar.");
+            else
+                Consola.mostrarMensaje("Estado: " + pedido.getEstado().getTexto() + ". Tu pedido se esta fabricando.");
         } catch (SistemaException e) {
             Consola.mostrarError(e.getMessage());
         } catch (SQLException e) {
