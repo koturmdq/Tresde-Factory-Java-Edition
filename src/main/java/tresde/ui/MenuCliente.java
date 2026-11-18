@@ -56,8 +56,10 @@ public class MenuCliente {
             Consola.mostrarMensaje("Todavia no hay productos cargados.");
             return;
         }
-        for (Producto producto : sistema.getProductos())
-            Consola.mostrarMensaje(producto.toString());
+        for (Producto producto : sistema.getProductos()) {
+            Consola.mostrarMensaje("Codigo: " + producto.getCodigo() + " | " + producto.getNombre()
+                    + " | " + producto.getDescripcion() + " | Precio: $" + String.format("%.2f", producto.getPrecio()));
+        }
     }
 
     private void hacerPedido() {
