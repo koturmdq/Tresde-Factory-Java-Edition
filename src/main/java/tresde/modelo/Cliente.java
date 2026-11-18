@@ -8,9 +8,6 @@ import tresde.util.Validador;
 
 public abstract class Cliente extends Persona implements Descontable {
 
-    /** Descuento del 30% que usan ambos tipos de cliente. */
-    protected static final double DESCUENTO = 0.30;
-
     private String direccion;
 
     protected Cliente(String dni, String nombre, String telefono, String email, String direccion)
