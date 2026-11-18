@@ -2,3 +2,6 @@
 *.iml
 out/
 target/
+
+# Configuracion local de Tresde
+config.properties
