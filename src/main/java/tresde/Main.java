@@ -1,11 +1,5 @@
 package tresde;
 
-import tresde.dao.ConexionDB;
-import tresde.dao.EmpleadoDao;
-import tresde.excepciones.SistemaException;
-import tresde.modelo.Empleado;
-import tresde.modelo.EmpleadoCalidad;
-import tresde.modelo.EmpleadoProduccion;
 import tresde.servicio.SistemaTresDe;
 import tresde.ui.MenuPrincipal;
 
