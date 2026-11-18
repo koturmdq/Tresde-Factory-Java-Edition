@@ -9,6 +9,7 @@ import tresde.modelo.EmpleadoProduccion;
 import tresde.modelo.Pedido;
 import tresde.modelo.Producto;
 import tresde.servicio.SistemaTresDe;
+import tresde.util.ColoresConsola;
 
 import java.sql.SQLException;
 
@@ -27,9 +28,23 @@ public class MenuAdministracion {
     public void iniciar() {
         boolean salir = false;
         while (!salir) {
-            Consola.mostrarMensaje("\n--- Menu de administracion ---");
+            Consola.mostrarMensaje(
+                    "\n" + ColoresConsola.TURQUESA +
+                            "========== MENU DE ADMINISTRACION ==========" +
+                            ColoresConsola.RESET
+            );
+
             empleado.mostrarMenu();
-            int opcion = Consola.leerEntero("Opcion: ");
+
+            Consola.mostrarMensaje(
+                    ColoresConsola.TURQUESA +
+                            "=============================================" +
+                            ColoresConsola.RESET
+            );
+
+            int opcion = Consola.leerEntero(
+                    ColoresConsola.TURQUESA + "Opcion: " + ColoresConsola.RESET
+            );
 
             if (opcion == 1)
                 verPedidos();
@@ -63,8 +78,38 @@ public class MenuAdministracion {
             Consola.mostrarMensaje("Todavia no hay pedidos.");
             return;
         }
-        for (Pedido pedido : sistema.getPedidos())
-            Consola.mostrarMensaje(pedido.toString());
+        for (Pedido pedido : sistema.getPedidos()) {
+
+            Consola.mostrarMensaje(
+                    pedido.toString().replace(
+                            pedido.getEstado().getTexto(),
+                            colorEstado(pedido) +
+                                    pedido.getEstado().getTexto() +
+                                    ColoresConsola.RESET
+                    )
+            );
+        }
+    }
+
+    // Devuelve el color correspondiente al estado del pedido
+    private String colorEstado(Pedido pedido) {
+
+        switch (pedido.getEstado()) {
+            case PRODUCCION:
+                return ColoresConsola.DORADO;
+
+            case IMPRESION:
+                return ColoresConsola.TURQUESA;
+
+            case FINALIZADO:
+                return ColoresConsola.VERDE;
+
+            case RETIRADO:
+                return ColoresConsola.GRIS;
+
+            default:
+                return ColoresConsola.RESET;
+        }
     }
 
     // Administracion solo puede pasar a retirado los pedidos finalizados, esa regla la controla el propio empleado
