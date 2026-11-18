@@ -12,10 +12,14 @@ public class PantallaBienvenida extends JFrame {
     private static final Color TURQUESA = new Color(64, 178, 190);
     private static final Color DORADO = new Color(233, 193, 91);
 
+    //Componentes de carga
+    private JProgressBar barraProgreso;
+    private JLabel etiquetaEstado;
+
     public PantallaBienvenida() {
 
         setTitle("Tresde Factory 2.0");
-        setSize(600, 560);
+        setSize(700, 650);
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         setLocationRelativeTo(null);
         setResizable(false);
@@ -33,7 +37,7 @@ public class PantallaBienvenida extends JFrame {
         Image imagen = logoOriginal.getImage();
 
         //Escalar logo manteniendo proporciones
-        int alto = 280;
+        int alto = 320;
         int ancho = (int) (imagen.getWidth(null) *
                 ((double) alto / imagen.getHeight(null)));
 
@@ -54,13 +58,13 @@ public class PantallaBienvenida extends JFrame {
 
         //Nombre del sistema
         JLabel etiquetaTitulo = new JLabel("TRESDE FACTORY");
-        etiquetaTitulo.setFont(cargarFuente(32f));
+        etiquetaTitulo.setFont(cargarFuente(38f));
         etiquetaTitulo.setForeground(TURQUESA);
         etiquetaTitulo.setAlignmentX(Component.CENTER_ALIGNMENT);
 
         //Subtitulo
         JLabel etiquetaSubtitulo = new JLabel("SISTEMA DE GESTION 2.0");
-        etiquetaSubtitulo.setFont(new Font("Arial", Font.PLAIN, 13));
+        etiquetaSubtitulo.setFont(new Font("Arial", Font.PLAIN, 15));
         etiquetaSubtitulo.setForeground(Color.LIGHT_GRAY);
         etiquetaSubtitulo.setAlignmentX(Component.CENTER_ALIGNMENT);
 
@@ -68,22 +72,94 @@ public class PantallaBienvenida extends JFrame {
         JSeparator separador = new JSeparator();
         separador.setForeground(DORADO);
         separador.setBackground(DORADO);
-        separador.setMaximumSize(new Dimension(180, 2));
+        separador.setMaximumSize(new Dimension(220, 2));
+
+        //Estado de inicializacion
+        etiquetaEstado = new JLabel("Inicializando sistema...");
+        etiquetaEstado.setFont(new Font("Arial", Font.PLAIN, 14));
+        etiquetaEstado.setForeground(Color.LIGHT_GRAY);
+        etiquetaEstado.setAlignmentX(Component.CENTER_ALIGNMENT);
+
+        //Barra de progreso
+        barraProgreso = new JProgressBar(0, 100);
+        barraProgreso.setValue(0);
+        barraProgreso.setStringPainted(true);
+        barraProgreso.setForeground(TURQUESA);
+        barraProgreso.setBackground(new Color(55, 61, 73));
+        barraProgreso.setBorderPainted(false);
+        barraProgreso.setMaximumSize(new Dimension(420, 14));
+        barraProgreso.setAlignmentX(Component.CENTER_ALIGNMENT);
 
         //Organizar elementos
         panelInferior.add(etiquetaTitulo);
-        panelInferior.add(Box.createVerticalStrut(8));
+        panelInferior.add(Box.createVerticalStrut(10));
         panelInferior.add(etiquetaSubtitulo);
-        panelInferior.add(Box.createVerticalStrut(15));
+        panelInferior.add(Box.createVerticalStrut(18));
         panelInferior.add(separador);
+        panelInferior.add(Box.createVerticalStrut(18));
+        panelInferior.add(etiquetaEstado);
+        panelInferior.add(Box.createVerticalStrut(10));
+        panelInferior.add(barraProgreso);
 
         panelInferior.setBorder(
-                BorderFactory.createEmptyBorder(0, 0, 25, 0)
+                BorderFactory.createEmptyBorder(0, 0, 30, 0)
         );
 
         panelPrincipal.add(panelInferior, BorderLayout.SOUTH);
 
         add(panelPrincipal);
+
+    }
+
+
+    //Actualizar el estado de inicializacion
+    public void actualizarProgreso(int porcentaje, String mensaje) {
+
+        SwingUtilities.invokeLater(() -> {
+            etiquetaEstado.setText(mensaje);
+        });
+    }
+
+    //Finalizar la pantalla de bienvenida
+    public void finalizarBienvenida(Runnable alCerrar) {
+
+        SwingUtilities.invokeLater(() -> {
+
+            Timer animacion = new Timer(50, null);
+
+            animacion.addActionListener(e -> {
+
+                int progreso = barraProgreso.getValue() + 1;
+                barraProgreso.setValue(progreso);
+
+                if (progreso <= 25) {
+                    etiquetaEstado.setText("Cargando clientes...");
+                } else if (progreso <= 50) {
+                    etiquetaEstado.setText("Cargando empleados...");
+                } else if (progreso <= 75) {
+                    etiquetaEstado.setText("Cargando productos...");
+                } else {
+                    etiquetaEstado.setText("Cargando pedidos...");
+                }
+
+                if (progreso >= 100) {
+
+                    animacion.stop();
+
+                    etiquetaEstado.setText("Sistema iniciado correctamente");
+
+                    Timer cierre = new Timer(800, evento -> {
+                        dispose();
+                        alCerrar.run();
+                    });
+
+                    cierre.setRepeats(false);
+                    cierre.start();
+                }
+            });
+
+            animacion.start();
+        });
     }
 
     //Cargar tipografia institucional

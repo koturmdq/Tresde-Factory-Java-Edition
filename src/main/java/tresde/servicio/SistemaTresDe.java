@@ -16,7 +16,7 @@ import tresde.modelo.Pedido;
 import tresde.modelo.Persona;
 import tresde.modelo.Producto;
 import tresde.modelo.EstadoPedido;
-
+import tresde.ui.PantallaBienvenida;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
@@ -37,20 +37,32 @@ public class SistemaTresDe {
     private final Catalogo<Producto> productos = new Catalogo<>();
     private final Catalogo<Pedido> pedidos = new Catalogo<>();
 
-    public SistemaTresDe() throws SQLException {
-        cargarDatos();
+    public SistemaTresDe(PantallaBienvenida pantalla) throws SQLException {
+        cargarDatos(pantalla);
     }
 
     // Lee todas las tablas de la base y llena los Catalogo
-    private void cargarDatos() throws SQLException {
+    private void cargarDatos(PantallaBienvenida pantalla) throws SQLException {
+
         for (Cliente cliente : clienteDao.listar())
             clientes.agregar(cliente);
+
+        pantalla.actualizarProgreso(25, "Clientes cargados...");
+
         for (Empleado empleado : empleadoDao.listar())
             empleados.agregar(empleado);
+
+        pantalla.actualizarProgreso(50, "Empleados cargados...");
+
         for (Producto producto : productoDao.listar())
             productos.agregar(producto);
+
+        pantalla.actualizarProgreso(75, "Productos cargados...");
+
         for (Pedido pedido : pedidoDao.listar())
             pedidos.agregar(pedido);
+
+        pantalla.actualizarProgreso(100, "Pedidos cargados...");
     }
 
     public Cliente buscarCliente(String dni) throws ClienteNoEncontradoException {

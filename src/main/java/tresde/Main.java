@@ -2,18 +2,55 @@ package tresde;
 
 import tresde.servicio.SistemaTresDe;
 import tresde.ui.MenuPrincipal;
+import tresde.ui.PantallaBienvenida;
 
-import java.sql.SQLException;
-
+import javax.swing.*;
 
 public class Main {
 
     public static void main(String[] args) {
-        try {
-            SistemaTresDe sistema = new SistemaTresDe();
-            new MenuPrincipal(sistema).iniciar();
-        } catch (SQLException e) {
-            System.out.println("No se pudo conectar con la base de datos: " + e.getMessage());
-        }
+
+        SwingUtilities.invokeLater(() -> {
+
+            PantallaBienvenida pantalla = new PantallaBienvenida();
+            pantalla.setVisible(true);
+
+            SwingWorker<SistemaTresDe, Void> trabajador = new SwingWorker<>() {
+
+                @Override
+                protected SistemaTresDe doInBackground() throws Exception {
+                    return new SistemaTresDe(pantalla);
+                }
+
+                @Override
+                protected void done() {
+
+                    try {
+                        SistemaTresDe sistema = get();
+
+                        pantalla.finalizarBienvenida(() -> {
+
+                            new Thread(() ->
+                                    new MenuPrincipal(sistema).iniciar()
+                            ).start();
+
+                        });
+
+                    } catch (Exception e) {
+
+                        pantalla.dispose();
+
+                        JOptionPane.showMessageDialog(
+                                null,
+                                "No se pudo iniciar el sistema: " + e.getMessage(),
+                                "Error de inicializacion",
+                                JOptionPane.ERROR_MESSAGE
+                        );
+                    }
+                }
+            };
+
+            trabajador.execute();
+        });
     }
 }
