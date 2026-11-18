@@ -8,6 +8,7 @@ import tresde.modelo.Persona;
 import tresde.modelo.Empleado;
 import tresde.modelo.EmpleadoAdministracion;
 import tresde.servicio.SistemaTresDe;
+import tresde.util.ColoresConsola;
 
 import java.sql.SQLException;
 
@@ -24,11 +25,27 @@ public class MenuPrincipal {
     public void iniciar() {
         boolean salir = false;
         while (!salir) {
-            Consola.mostrarMensaje("\n=== TresDe Factory ===");
-            Consola.mostrarMensaje("1. Ingresar");
-            Consola.mostrarMensaje("2. Registrarse como cliente");
-            Consola.mostrarMensaje("3. Salir");
-            int opcion = Consola.leerEntero("Opcion: ");
+            Consola.mostrarMensaje(
+                    "\n" + ColoresConsola.TURQUESA +
+                            "========== TRESDE FACTORY 2.0 ==========" +
+                            ColoresConsola.RESET
+            );
+
+            Consola.mostrarMensaje(
+                    ColoresConsola.DORADO + "1. Ingresar" + ColoresConsola.RESET
+            );
+
+            Consola.mostrarMensaje(
+                    ColoresConsola.DORADO + "2. Registrarse como cliente" + ColoresConsola.RESET
+            );
+
+            Consola.mostrarMensaje(
+                    ColoresConsola.DORADO + "3. Salir" + ColoresConsola.RESET
+            );
+
+            int opcion = Consola.leerEntero(
+                    ColoresConsola.TURQUESA + "Opcion: " + ColoresConsola.RESET
+            );
 
 
             if (opcion == 1)
