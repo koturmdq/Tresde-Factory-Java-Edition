@@ -121,7 +121,7 @@ public class MenuCliente {
             Pedido pedido = sistema.buscarPedido(id);
             if (!pedido.getCliente().getDni().equals(cliente.getDni()))
                 throw new DatoInvalidoException("No existe un pedido con el numero " + id + ".");
-            Consola.mostrarMensaje("Pedido #" + id + ": " + pedido.getEstado().getTexto());
+            Consola.mostrarMensaje("Pedido #" + id + ": " + textoParaCliente(pedido.getEstado()));
         } catch (DatoInvalidoException e) {
             Consola.mostrarError(e.getMessage());
         }
@@ -134,7 +134,22 @@ public class MenuCliente {
             Consola.mostrarMensaje("Todavia no hiciste ningun pedido.");
             return;
         }
-        for (Pedido pedido : pedidos)
-            Consola.mostrarMensaje(pedido.toString());
+        for (Pedido pedido : pedidos) {
+            Consola.mostrarMensaje("Pedido #" + pedido.getIdPedido() + " | " + pedido.getFecha()
+                    + " | " + pedido.getProducto().getNombre() + " x" + pedido.getCantidad()
+                    + " | Total: $" + String.format("%.2f", pedido.getTotal())
+                    + " | " + textoParaCliente(pedido.getEstado()));
+        }
+    }
+
+    private String textoParaCliente(EstadoPedido estado) {
+        if (estado == EstadoPedido.PRODUCCION)
+            return "En fabricacion";
+        else if (estado == EstadoPedido.IMPRESION)
+            return "Imprimiendose";
+        else if (estado == EstadoPedido.FINALIZADO)
+            return "Listo para retirar";
+        else
+            return "Retirado";
     }
 }
