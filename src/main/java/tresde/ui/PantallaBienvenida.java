@@ -19,6 +19,9 @@ public class PantallaBienvenida extends JFrame {
     public PantallaBienvenida() {
 
         setTitle("Tresde Factory 2.0");
+        setIconImage(new ImageIcon(
+                getClass().getResource("/imagenes/logo-tresde.png")
+        ).getImage());
         setSize(700, 650);
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         setLocationRelativeTo(null);
