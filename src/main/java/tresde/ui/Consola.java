@@ -24,6 +24,12 @@ public final class Consola {
         return scanner.nextLine().trim();
     }
 
+    // Igual que leerTexto, pero sin quitar los espacios: asi se distingue un Enter solo de una linea con espacios
+    private static String leerLineaSinRecortar(String mensaje) {
+        System.out.print(mensaje);
+        return scanner.nextLine();
+    }
+
     // Pide un numero entero mayor a cero y repite la pregunta hasta que el usuario escriba
 //uno valido
     public static int leerEntero(String mensaje) {
@@ -39,7 +45,7 @@ public final class Consola {
 
     public static int leerEnteroOCancelar(String mensaje) {
         while (true) {
-            String texto = leerTexto(mensaje + " (Enter para cancelar): ");
+            String texto = leerLineaSinRecortar(mensaje + " (Enter para cancelar): ");
             if (texto.isEmpty())
                 return 0;
             try {
@@ -66,7 +72,7 @@ public final class Consola {
     // Igual que leerDni, pero si el usuario aprieta Enter sin escribir nada se cancela y devuelve ""
     public static String leerDniOCancelar(String mensaje) {
         while (true) {
-            String texto = leerTexto(mensaje + " (Enter para cancelar): ");
+            String texto = leerLineaSinRecortar(mensaje + " (Enter para cancelar): ");
             if (texto.isEmpty())
                 return "";
             try {
@@ -159,9 +165,10 @@ public final class Consola {
     // Si el usuario aprieta Enter sin escribir nada se cancela y devuelve null
     public static String leerCodigoProducto(SistemaTresDe sistema) {
         while (true) {
-            String codigo = leerTexto("Codigo del producto (Enter para cancelar): ");
-            if (codigo.isEmpty())
+            String linea = leerLineaSinRecortar("Codigo del producto (Enter para cancelar): ");
+            if (linea.isEmpty())
                 return null;
+            String codigo = linea.trim();
             try {
                 sistema.buscarProducto(codigo);
                 return codigo;
