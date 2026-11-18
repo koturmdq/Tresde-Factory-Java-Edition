@@ -60,9 +60,8 @@ public class MenuPrincipal {
         Consola.mostrarMensaje("Hasta luego!");
     }
 
-    // Los clientes ingresan con su DNI y los empleados con su legajo
-    // Los clientes ingresan con su DNI y los empleados con su legajo
-    // Si el dato no existe, se ofrece intentar de nuevo o volver al menu principal
+    // Los clientes ingresan con su DNI y los empleados con su legajo.
+// Si el dato no existe, se ofrece intentar de nuevo o volver al menu principal.
     private void ingresar() {
         Persona persona = null;
         boolean volver = false;
@@ -73,9 +72,17 @@ public class MenuPrincipal {
 
             if (persona == null) {
                 Consola.mostrarError("No hay ningun usuario con ese dato.");
-                Consola.mostrarMensaje("1. Intentar de nuevo");
-                Consola.mostrarMensaje("2. Volver al menu principal");
-                if (Consola.leerEntero("Opcion: ") != 1)
+
+                Consola.mostrarMensaje(
+                        ColoresConsola.DORADO + "1. Intentar de nuevo" + ColoresConsola.RESET
+                );
+                Consola.mostrarMensaje(
+                        ColoresConsola.DORADO + "2. Volver al menu principal" + ColoresConsola.RESET
+                );
+
+                if (Consola.leerEntero(
+                        ColoresConsola.TURQUESA + "Opcion: " + ColoresConsola.RESET
+                ) != 1)
                     volver = true;
             }
         }
@@ -83,7 +90,9 @@ public class MenuPrincipal {
         if (persona == null)
             return;
 
-        Consola.mostrarMensaje("\nBienvenido/a " + persona.getNombre() + " (" + persona.getRol() + ")");
+        Consola.mostrarMensaje(
+                "\nBienvenido/a " + persona.getNombre() + " (" + persona.getRol() + ")"
+        );
 
         if (persona instanceof Cliente)
             new MenuCliente(sistema, (Cliente) persona).iniciar();
@@ -95,29 +104,44 @@ public class MenuPrincipal {
 
 
 
-    // Pide los datos y crea un cliente mayorista o minorista, si algun dato no es valido se
-//informa el error
+    // Pide los datos y crea un cliente mayorista o minorista.
+// Si algun dato no es valido, se informa el error.
     private void registrarCliente() {
-        Consola.mostrarMensaje("\n--- Registro de cliente ---");
+        Consola.mostrarMensaje(
+                ColoresConsola.TURQUESA + "\n--- Registro de cliente ---" + ColoresConsola.RESET
+        );
+
         String dni = Consola.leerDniOCancelar("DNI");
         if (dni.isEmpty())
             return;
+
         if (sistema.existeDni(dni)) {
             Consola.mostrarError("Ya existe una persona registrada con ese DNI. Si sos cliente, usa la opcion Ingresar.");
             return;
         }
+
         String nombre = Consola.leerNombre("Nombre y apellido: ");
         String telefono = Consola.leerTelefono("Telefono: ");
         String email = Consola.leerEmail("Email: ");
         String direccion = Consola.leerDireccion("Direccion: ");
 
-        Consola.mostrarMensaje("Tipo de cliente:");
-        Consola.mostrarMensaje("1. Mayorista");
-        Consola.mostrarMensaje("2. Minorista");
-        int tipo = Consola.leerEntero("Opcion: ");
+        Consola.mostrarMensaje(
+                ColoresConsola.TURQUESA + "Tipo de cliente:" + ColoresConsola.RESET
+        );
+        Consola.mostrarMensaje(
+                ColoresConsola.DORADO + "1. Mayorista" + ColoresConsola.RESET
+        );
+        Consola.mostrarMensaje(
+                ColoresConsola.DORADO + "2. Minorista" + ColoresConsola.RESET
+        );
+
+        int tipo = Consola.leerEntero(
+                ColoresConsola.TURQUESA + "Opcion: " + ColoresConsola.RESET
+        );
 
         try {
             Cliente cliente;
+
             if (tipo == 1)
                 cliente = new ClienteMayorista(dni, nombre, telefono, email, direccion);
             else if (tipo == 2)
@@ -126,8 +150,14 @@ public class MenuPrincipal {
                 Consola.mostrarError("Tipo de cliente invalido.");
                 return;
             }
+
             sistema.registrarCliente(cliente);
-            Consola.mostrarMensaje("Cliente registrado. Ya podes ingresar con tu DNI.");
+
+            System.out.println(
+                    ColoresConsola.VERDE + "Cliente registrado. Ya podes ingresar con tu DNI."
+                            + ColoresConsola.RESET
+            );
+
         } catch (SistemaException e) {
             Consola.mostrarError(e.getMessage());
         } catch (SQLException e) {

@@ -73,7 +73,10 @@ public class MenuAdministracion {
     }
 
     private void verPedidos() {
-        Consola.mostrarMensaje("\n--- Todos los pedidos ---");
+        Consola.mostrarMensaje(
+                ColoresConsola.TURQUESA + "\n--- Todos los pedidos ---"
+                        + ColoresConsola.RESET
+        );
         if (sistema.getPedidos().estaVacio()) {
             Consola.mostrarMensaje("Todavia no hay pedidos.");
             return;
@@ -115,7 +118,9 @@ public class MenuAdministracion {
     // Administracion solo puede pasar a retirado los pedidos finalizados, esa regla la controla el propio empleado
     private void marcarRetirado() {
 
-        int id = Consola.leerEnteroOCancelar("Numero de pedido");
+        int id = Consola.leerEnteroOCancelar(
+                ColoresConsola.TURQUESA + "Numero de pedido" + ColoresConsola.RESET
+        );
 
         if (id == 0)
             return;
@@ -124,7 +129,11 @@ public class MenuAdministracion {
 
             sistema.cambiarEstadoPedido(id, empleado);
 
-            Consola.mostrarMensaje("Pedido #" + id + " marcado como retirado.");
+            Consola.mostrarMensaje(
+                    ColoresConsola.VERDE +
+                            "Pedido #" + id + " marcado como retirado." +
+                            ColoresConsola.RESET
+            );
 
         } catch (SistemaException e) {
             Consola.mostrarError(e.getMessage());
@@ -209,7 +218,9 @@ public class MenuAdministracion {
         if (codigo == null)
             return;
 
-        int cantidad = Consola.leerEnteroOCancelar("Unidades a sumar");
+        int cantidad = Consola.leerEnteroOCancelar(
+                ColoresConsola.TURQUESA + "Unidades a sumar: " + ColoresConsola.RESET
+        );
         if (cantidad == 0)
             return;
 
@@ -234,14 +245,34 @@ public class MenuAdministracion {
     }
 
     private void agregarProducto() {
-        String codigo = Consola.leerTextoNoVacio("Codigo del producto", "Codigo del producto: ", 15);
-        String nombre = Consola.leerTextoNoVacio("Nombre", "Nombre: ", 50);
-        String descripcion = Consola.leerTextoNoVacio("Descripcion", "Descripcion: ", 100);
-        int stock = Consola.leerEnteroOCancelar("Stock inicial");
+        String codigo = Consola.leerTextoNoVacio(
+                "Codigo del producto",
+                ColoresConsola.TURQUESA + "Codigo del producto: " + ColoresConsola.RESET,
+                15
+        );
+
+        String nombre = Consola.leerTextoNoVacio(
+                "Nombre",
+                ColoresConsola.TURQUESA + "Nombre: " + ColoresConsola.RESET,
+                50
+        );
+
+        String descripcion = Consola.leerTextoNoVacio(
+                "Descripcion",
+                ColoresConsola.TURQUESA + "Descripcion: " + ColoresConsola.RESET,
+                100
+        );
+
+        int stock = Consola.leerEnteroOCancelar(
+                ColoresConsola.TURQUESA + "Stock inicial: " + ColoresConsola.RESET
+        );
+
         if (stock == 0)
             return;
 
-        double precio = Consola.leerDecimal("Precio: ");
+        double precio = Consola.leerDecimal(
+                ColoresConsola.TURQUESA + "Precio: " + ColoresConsola.RESET
+        );
         try {
             sistema.registrarProducto(new Producto(codigo, nombre, descripcion, stock, precio));
             Consola.mostrarMensaje(

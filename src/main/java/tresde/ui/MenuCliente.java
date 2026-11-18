@@ -8,6 +8,7 @@ import tresde.modelo.EstadoPedido;
 import tresde.modelo.Pedido;
 import tresde.modelo.Producto;
 import tresde.servicio.SistemaTresDe;
+import tresde.util.ColoresConsola;
 
 import java.sql.SQLException;
 import java.util.List;
@@ -28,9 +29,14 @@ public class MenuCliente {
     public void iniciar() {
         boolean volver = false;
         while (!volver) {
-            Consola.mostrarMensaje("\n--- Menu de cliente ---");
+            System.out.println(
+                    ColoresConsola.TURQUESA + "\n--- Menu de cliente ---"
+                            + ColoresConsola.RESET
+            );
             cliente.mostrarMenu();
-            int opcion = Consola.leerEntero("Opcion: ");
+            int opcion = Consola.leerEntero(
+                    ColoresConsola.TURQUESA + "Opcion: " + ColoresConsola.RESET
+            );
 
             if (opcion == 1)
                 hacerPedido();

@@ -4,6 +4,7 @@ import tresde.excepciones.SistemaException;
 import tresde.modelo.Empleado;
 import tresde.modelo.Pedido;
 import tresde.servicio.SistemaTresDe;
+import tresde.util.ColoresConsola;
 
 import java.sql.SQLException;
 
@@ -25,9 +26,14 @@ public class MenuOperario {
     public void iniciar() {
         boolean salir = false;
         while (!salir) {
-            Consola.mostrarMensaje("\n--- Menu de " + empleado.getPuesto() + " ---");
+            System.out.println(
+                    ColoresConsola.TURQUESA + "\n--- Menu de " + empleado.getPuesto() + " ---"
+                            + ColoresConsola.RESET
+            );
             empleado.mostrarMenu();
-            int opcion = Consola.leerEntero("Opcion: ");
+            int opcion = Consola.leerEntero(
+                    ColoresConsola.TURQUESA + "Opcion: " + ColoresConsola.RESET
+            );
 
             if (opcion == 1)
                 verPedidos();
@@ -65,7 +71,12 @@ public class MenuOperario {
         try {
             sistema.cambiarEstadoPedido(id, empleado);
             Pedido pedido = sistema.buscarPedido(id);
-            Consola.mostrarMensaje("Pedido #" + id + " actualizado, ahora esta en: " + pedido.getEstado().getTexto());
+            Consola.mostrarMensaje(
+                    ColoresConsola.VERDE +
+                            "Pedido #" + id + " actualizado, ahora esta en: "
+                            + pedido.getEstado().getTexto() +
+                            ColoresConsola.RESET
+            );
         } catch (SistemaException e) {
             Consola.mostrarError(e.getMessage());
         } catch (SQLException e) {

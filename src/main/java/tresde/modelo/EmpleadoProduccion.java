@@ -2,6 +2,7 @@ package tresde.modelo;
 
 import tresde.excepciones.DatoInvalidoException;
 import tresde.excepciones.DniInvalidoException;
+import tresde.util.ColoresConsola;
 
 //Empleado de produccion: pasa los pedidos de PRODUCCION a IMPRESION
 
@@ -29,8 +30,8 @@ public class EmpleadoProduccion extends Empleado {
 
     @Override
     public void mostrarMenu() {
-        System.out.println("1. Ver pedidos en produccion");
-        System.out.println("2. Pasar pedido a impresion");
-        System.out.println("3. Cerrar sesion");
+        System.out.println(ColoresConsola.DORADO + "1. Ver pedidos en produccion" + ColoresConsola.RESET);
+        System.out.println(ColoresConsola.DORADO + "2. Pasar pedido a impresion" + ColoresConsola.RESET);
+        System.out.println(ColoresConsola.DORADO + "3. Cerrar sesion" + ColoresConsola.RESET);
     }
 }
