@@ -69,16 +69,25 @@ public class MenuAdministracion {
 
     // Administracion solo puede pasar a retirado los pedidos finalizados, esa regla la controla el propio empleado
     private void marcarRetirado() {
-        int id = Consola.leerEntero("Numero de pedido: ");
+
+        int id = Consola.leerEnteroOCancelar("Numero de pedido");
+
+        if (id == 0)
+            return;
+
         try {
+
             sistema.cambiarEstadoPedido(id, empleado);
+
             Consola.mostrarMensaje("Pedido #" + id + " marcado como retirado.");
+
         } catch (SistemaException e) {
             Consola.mostrarError(e.getMessage());
         } catch (SQLException e) {
             Consola.mostrarError("No se pudo guardar en la base de datos: " + e.getMessage());
         }
     }
+
 
     private void verCatalogo() {
         Consola.mostrarMensaje("\n--- Catalogo ---");
@@ -110,7 +119,10 @@ public class MenuAdministracion {
         String codigo = Consola.leerCodigoProducto(sistema);
         if (codigo == null)
             return;
-        int cantidad = Consola.leerEntero("Unidades a sumar: ");
+        int cantidad = Consola.leerEnteroOCancelar("Unidades a sumar");
+        if (cantidad == 0)
+            return;
+
         try {
             sistema.reponerStock(codigo, cantidad);
             Consola.mostrarMensaje("Stock actualizado.");
@@ -125,7 +137,10 @@ public class MenuAdministracion {
         String codigo = Consola.leerTextoNoVacio("Codigo", "Codigo: ", 15);
         String nombre = Consola.leerTextoNoVacio("Nombre", "Nombre: ", 50);
         String descripcion = Consola.leerTextoNoVacio("Descripcion", "Descripcion: ", 100);
-        int stock = Consola.leerEntero("Stock inicial: ");
+        int stock = Consola.leerEnteroOCancelar("Stock inicial");
+        if (stock == 0)
+            return;
+
         double precio = Consola.leerDecimal("Precio: ");
         try {
             sistema.registrarProducto(new Producto(codigo, nombre, descripcion, stock, precio));

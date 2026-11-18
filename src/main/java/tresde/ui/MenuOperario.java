@@ -58,7 +58,10 @@ public class MenuOperario {
     }
 
     private void avanzarPedido() {
-        int id = Consola.leerEntero("Numero de pedido: ");
+        int id = Consola.leerEnteroOCancelar("Numero de pedido");
+        if (id == 0)
+            return;
+
         try {
             sistema.cambiarEstadoPedido(id, empleado);
             Pedido pedido = sistema.buscarPedido(id);

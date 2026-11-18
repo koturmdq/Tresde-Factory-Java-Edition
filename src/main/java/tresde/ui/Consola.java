@@ -35,6 +35,21 @@ public final class Consola {
         }
     }
 
+
+    public static int leerEnteroOCancelar(String mensaje) {
+        while (true) {
+            String texto = leerTexto(mensaje + " (Enter para cancelar): ");
+            if (texto.isEmpty())
+                return 0;
+            try {
+                return Validador.validarEnteroPositivo("Valor", texto);
+            } catch (DatoInvalidoException e) {
+                System.out.println(e.getMessage());
+            }
+        }
+    }
+
+
     // Los siguientes metodos piden un dato y lo validan en el momento: si no es valido muestran el error y vuelven a preguntar. Con esto nos evitamos que se cargue mal un dato y que el sistema siga permitiendo la carga
 
     public static String leerDni(String mensaje) {

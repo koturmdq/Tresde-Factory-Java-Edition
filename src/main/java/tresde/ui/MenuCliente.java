@@ -72,7 +72,10 @@ public class MenuCliente {
         String codigo = Consola.leerCodigoProducto(sistema);
         if (codigo == null)
             return;
-        int cantidad = Consola.leerEntero("Cantidad: ");
+        int cantidad = Consola.leerEnteroOCancelar("Cantidad");
+        if (cantidad == 0)
+            return;
+
 
         try {
             Pedido pedido = sistema.realizarPedido(cliente, codigo, cantidad);
@@ -92,7 +95,10 @@ public class MenuCliente {
 
     // Solo se puede consultar un pedido propio
     private void consultarEstado() {
-        int id = Consola.leerEntero("Numero de pedido: ");
+        int id = Consola.leerEnteroOCancelar("Numero de pedido");
+        if (id == 0)
+            return;
+
         try {
             Pedido pedido = sistema.buscarPedido(id);
             if (!pedido.getCliente().getDni().equals(cliente.getDni()))
