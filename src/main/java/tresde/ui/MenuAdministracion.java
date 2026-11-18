@@ -135,13 +135,35 @@ public class MenuAdministracion {
 
 
     private void verCatalogo() {
-        Consola.mostrarMensaje("\n--- Catalogo ---");
+
+        Consola.mostrarMensaje(
+                "\n" + ColoresConsola.TURQUESA +
+                        "========== CATALOGO DE PRODUCTOS ==========" +
+                        ColoresConsola.RESET
+        );
+
         if (sistema.getProductos().estaVacio()) {
             Consola.mostrarMensaje("Todavia no hay productos cargados.");
             return;
         }
-        for (Producto producto : sistema.getProductos())
-            Consola.mostrarMensaje(producto.toString());
+
+        for (Producto producto : sistema.getProductos()) {
+
+            Consola.mostrarMensaje(
+                    ColoresConsola.TURQUESA + producto.getCodigo() +
+                            ColoresConsola.RESET + " | " +
+
+                            ColoresConsola.DORADO + producto.getNombre() +
+                            ColoresConsola.RESET + " | Stock: " +
+
+                            ColoresConsola.VERDE + producto.getStock() +
+                            ColoresConsola.RESET + " | Precio: " +
+
+                            ColoresConsola.GRIS + "$" +
+                            String.format("%.2f", producto.getPrecio()) +
+                            ColoresConsola.RESET
+            );
+        }
     }
 
     private void administrarStock() {
@@ -198,13 +220,36 @@ public class MenuAdministracion {
     }
 
     private void verClientes() {
-        Consola.mostrarMensaje("\n--- Clientes ---");
+
+        Consola.mostrarMensaje(
+                "\n" + ColoresConsola.TURQUESA +
+                        "========== CLIENTES REGISTRADOS ==========" +
+                        ColoresConsola.RESET
+        );
+
         if (sistema.getClientes().estaVacio()) {
             Consola.mostrarMensaje("Todavia no hay clientes registrados.");
             return;
         }
-        for (Cliente cliente : sistema.getClientes())
-            Consola.mostrarMensaje(cliente.toString());
+
+        for (Cliente cliente : sistema.getClientes()) {
+
+            Consola.mostrarMensaje(
+                    ColoresConsola.TURQUESA + cliente.getDni() +
+                            ColoresConsola.RESET + " | " +
+
+                            ColoresConsola.DORADO + cliente.getNombre() +
+                            ColoresConsola.RESET + " | " +
+
+                            ColoresConsola.VERDE + cliente.getTipo().toUpperCase() +
+                            ColoresConsola.RESET + " | " +
+
+                            ColoresConsola.GRIS + cliente.getTelefono() +
+                            " | " + cliente.getEmail() +
+                            " | " + cliente.getDireccion() +
+                            ColoresConsola.RESET
+            );
+        }
     }
 
     private void eliminarCliente() {
@@ -256,8 +301,35 @@ public class MenuAdministracion {
     }
 
     private void verEmpleados() {
-        Consola.mostrarMensaje("\n--- Empleados ---");
-        for (Empleado e : sistema.getEmpleados())
-            Consola.mostrarMensaje(e.toString());
+
+        Consola.mostrarMensaje(
+                "\n" + ColoresConsola.TURQUESA +
+                        "========== EMPLEADOS REGISTRADOS ==========" +
+                        ColoresConsola.RESET
+        );
+
+        if (sistema.getEmpleados().estaVacio()) {
+            Consola.mostrarMensaje("Todavia no hay empleados registrados.");
+            return;
+        }
+
+        for (Empleado empleado : sistema.getEmpleados()) {
+
+            Consola.mostrarMensaje(
+                    ColoresConsola.TURQUESA + empleado.getLegajo() +
+                            ColoresConsola.RESET + " | " +
+
+                            ColoresConsola.DORADO + empleado.getNombre() +
+                            ColoresConsola.RESET + " | " +
+
+                            ColoresConsola.VERDE + empleado.getPuesto().toUpperCase() +
+                            ColoresConsola.RESET + " | DNI: " +
+
+                            ColoresConsola.GRIS + empleado.getDni() +
+                            " | " + empleado.getTelefono() +
+                            " | " + empleado.getEmail() +
+                            ColoresConsola.RESET
+            );
+        }
     }
 }
