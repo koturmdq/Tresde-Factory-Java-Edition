@@ -67,7 +67,9 @@ public class MenuCliente {
 
         Consola.mostrarMensaje("Los clientes mayoristas tienen 30% de descuento comprando "
                 + ClienteMayorista.CANTIDAD_MINIMA + " o mas unidades.");
-        String codigo = Consola.leerTexto("Codigo del producto: ");
+        String codigo = Consola.leerCodigoProducto(sistema);
+        if (codigo == null)
+            return;
         int cantidad = Consola.leerEntero("Cantidad: ");
 
         try {

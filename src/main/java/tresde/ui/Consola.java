@@ -3,6 +3,8 @@ package tresde.ui;
 import tresde.excepciones.DatoInvalidoException;
 import tresde.util.Validador;
 import tresde.excepciones.DniInvalidoException;
+import tresde.excepciones.ProductoNoEncontradoException;
+import tresde.servicio.SistemaTresDe;
 
 import java.util.Scanner;
 
@@ -95,13 +97,46 @@ public final class Consola {
         }
     }
 
-    // Pide un precio con decimales (acepta coma o punto) y repite la pregunta hasta que el usuario escriba un numero
+    // Pide un precio con decimales (acepta coma o punto) mayor a cero y repite la pregunta hasta que el usuario escriba uno valido
     public static double leerDecimal(String mensaje) {
         while (true) {
             try {
-                return Double.parseDouble(leerTexto(mensaje).replace(',', '.'));
+                double numero = Double.parseDouble(leerTexto(mensaje).replace(',', '.'));
+                if (numero > 0)
+                    return numero;
+                System.out.println("Debe ser mayor a cero.");
             } catch (NumberFormatException e) {
-                System.out.println("Debe ser un numero.");
+                System.out.println("Debe ser un numero, por ejemplo 1500.50");
+            }
+        }
+    }
+
+    // Pide un texto que no este vacio y que no pase de un largo maximo, que es el que entra en la base de datos
+    public static String leerTextoNoVacio(String campo, String mensaje, int largoMaximo) {
+        while (true) {
+            try {
+                String texto = Validador.validarNoVacio(campo, leerTexto(mensaje));
+                if (texto.length() <= largoMaximo)
+                    return texto;
+                System.out.println(campo + ": no puede tener mas de " + largoMaximo + " caracteres.");
+            } catch (DatoInvalidoException e) {
+                System.out.println(e.getMessage());
+            }
+        }
+    }
+
+    // Pide el codigo de un producto que exista en el sistema y repite la pregunta si no existe
+    // Si el usuario aprieta Enter sin escribir nada se cancela y devuelve null
+    public static String leerCodigoProducto(SistemaTresDe sistema) {
+        while (true) {
+            String codigo = leerTexto("Codigo del producto (Enter para cancelar): ");
+            if (codigo.isEmpty())
+                return null;
+            try {
+                sistema.buscarProducto(codigo);
+                return codigo;
+            } catch (ProductoNoEncontradoException e) {
+                System.out.println(e.getMessage());
             }
         }
     }

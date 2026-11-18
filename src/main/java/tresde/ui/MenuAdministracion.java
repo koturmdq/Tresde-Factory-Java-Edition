@@ -107,7 +107,9 @@ public class MenuAdministracion {
 
     private void reponerStock() {
         verCatalogo();
-        String codigo = Consola.leerTexto("Codigo del producto: ");
+        String codigo = Consola.leerCodigoProducto(sistema);
+        if (codigo == null)
+            return;
         int cantidad = Consola.leerEntero("Unidades a sumar: ");
         try {
             sistema.reponerStock(codigo, cantidad);
@@ -120,9 +122,9 @@ public class MenuAdministracion {
     }
 
     private void agregarProducto() {
-        String codigo = Consola.leerTexto("Codigo: ");
-        String nombre = Consola.leerTexto("Nombre: ");
-        String descripcion = Consola.leerTexto("Descripcion: ");
+        String codigo = Consola.leerTextoNoVacio("Codigo", "Codigo: ", 15);
+        String nombre = Consola.leerTextoNoVacio("Nombre", "Nombre: ", 50);
+        String descripcion = Consola.leerTextoNoVacio("Descripcion", "Descripcion: ", 100);
         int stock = Consola.leerEntero("Stock inicial: ");
         double precio = Consola.leerDecimal("Precio: ");
         try {
