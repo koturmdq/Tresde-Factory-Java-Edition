@@ -72,6 +72,19 @@ public class SistemaTresDe {
     // Los clientes ingresan con su DNI y los empleados con su legajo
     // Devuelve la persona que corresponde, o null si no hay nadie con ese dato
 
+    // Indica si ya hay una persona (cliente o empleado) registrada con ese DNI
+    public boolean existeDni(String dni) {
+        for (Cliente cliente : clientes) {
+            if (cliente.getDni().equals(dni))
+                return true;
+        }
+        for (Empleado empleado : empleados) {
+            if (empleado.getDni().equals(dni))
+                return true;
+        }
+        return false;
+    }
+
     public Persona login(String dato) {
         for (Cliente cliente : clientes) {
             if (cliente.getDni().equals(dato))

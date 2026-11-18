@@ -82,7 +82,13 @@ public class MenuPrincipal {
 //informa el error
     private void registrarCliente() {
         Consola.mostrarMensaje("\n--- Registro de cliente ---");
-        String dni = Consola.leerDni("DNI: ");
+        String dni = Consola.leerDniOCancelar("DNI");
+        if (dni.isEmpty())
+            return;
+        if (sistema.existeDni(dni)) {
+            Consola.mostrarError("Ya existe una persona registrada con ese DNI. Si sos cliente, usa la opcion Ingresar.");
+            return;
+        }
         String nombre = Consola.leerNombre("Nombre y apellido: ");
         String telefono = Consola.leerTelefono("Telefono: ");
         String email = Consola.leerEmail("Email: ");

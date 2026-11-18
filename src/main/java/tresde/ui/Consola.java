@@ -62,6 +62,20 @@ public final class Consola {
         }
     }
 
+    // Igual que leerDni, pero si el usuario aprieta Enter sin escribir nada se cancela y devuelve ""
+    public static String leerDniOCancelar(String mensaje) {
+        while (true) {
+            String texto = leerTexto(mensaje + " (Enter para cancelar): ");
+            if (texto.isEmpty())
+                return "";
+            try {
+                return Validador.validarDni(texto);
+            } catch (DniInvalidoException e) {
+                System.out.println(e.getMessage());
+            }
+        }
+    }
+
     public static String leerNombre(String mensaje) {
         while (true) {
             try {
